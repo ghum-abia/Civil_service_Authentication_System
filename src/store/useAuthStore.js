@@ -1,32 +1,40 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware"
+import { persist } from "zustand/middleware";
 
 export const useAuthStore = create(
   persist(
-  (set) => ({
-  user:null,
-  isAuthenticated: false,
+    (set) => ({
+      user: null,
+      isAuthenticated: false,
 
-  //Action State
-  login: (userData, tokenData) => {
-    if(tokenData?.accessToken) localStorage.setItem("accessToken", tokenData.accessToken);
-    if(tokenData?.refreshToken) localStorage.setItem("refreshToken", tokenData.refreshToken);
+      // Login Action
+      login: (userData, tokenData) => {
+        if (tokenData?.accessToken) localStorage.setItem("accessToken", tokenData.accessToken);
+        if (tokenData?.refreshToken) localStorage.setItem("refreshToken", tokenData.refreshToken);
 
+        set({
+          user: userData,
+          isAuthenticated: true,
+        });
+      },
 
-    set({
-      user: userData,
-      isAuthenticated: true,
-    })
-  },
+      // Update access token when refreshed
+      setAccessToken: (accessToken) => {
+        if (accessToken) localStorage.setItem("accessToken", accessToken);
+      },
 
-  
-  logout: () => {
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
-    set({user:null, isAuthenticated: false});
-  }
-}),
-
-{
-  name: "Central-Access"
-}));
+      // Logout Action
+      logout: () => {
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
+        set({ 
+          user: null, 
+          isAuthenticated: false 
+        });
+      },
+    }),
+    {
+      name: "Central-Access-System",
+    }
+  )
+);
