@@ -1,5 +1,7 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
+import { useAuthStore } from '../../store/useAuthStore';
+
 import { 
   LayoutDashboard, 
   Users, 
@@ -12,7 +14,6 @@ import {
   LogOut, 
   X 
 } from 'lucide-react';
-import { useAuthStore } from '../../store/useAuthStore';
 
 export const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
   const { user, logout } = useAuthStore();
@@ -24,7 +25,7 @@ export const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
   };
 
   const navItems = [
-    { label: 'Overview', path: '/dashboard', icon: LayoutDashboard },
+    { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
     { label: 'Civil Servants', path: '/dashboard/servants', icon: Users },
     { label: 'MDAs & Departments', path: '/dashboard/mdas', icon: Building2 },
     { label: 'Leave Lifecycles', path: '/dashboard/leaves', icon: CalendarDays },
@@ -36,35 +37,40 @@ export const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
 
   return (
     <>
-      {/* Mobile Sidebar Backdrop */}
+      {/* Mobile Backdrop */}
       {sidebarOpen && (
         <div 
-          className="fixed inset-0 z-40 bg-slate-900/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-xs lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Sidebar Navigation Panel */}
+      {/* Light Enterprise Sidebar */}
       <aside className={`
-        fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-slate-300 flex flex-col transition-transform duration-300 ease-in-out lg:static lg:translate-x-0
+        fixed inset-y-0 pt-6 left-0 z-50 w-64 bg-white border-r border-slate-200 text-slate-700 flex flex-col transition-transform duration-300 ease-in-out lg:static lg:translate-x-0
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
       `}>
-        {/* Sidebar Header / Brand */}
-        <div className="h-16 flex items-center justify-between px-6 border-b border-slate-800">
-          <div className="flex items-center">
-            <Building2 className="w-7 h-7 text-blue-500 mr-3" />
-            <span className="font-bold text-base text-white tracking-wide">CivicRecords</span>
+        {/* Brand Header */}
+        <div className="h-18 flex items-center justify-between px-6 border-b border-slate-100">
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 rounded-lg bg-[#0A2342] flex items-center justify-center text-white font-bold shadow-sm">
+              CAS
+            </div>
+            <div>
+              <span className="font-bold text-slate-900 text-base block tracking-tight">CivicRecords</span>
+              <span className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">Superadmin Hub</span>
+            </div>
           </div>
           <button 
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden text-slate-400 hover:text-white"
+            className="lg:hidden text-slate-400 hover:text-slate-600"
           >
-            <X className="w-6 h-6" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Navigation Links */}
-        <nav className="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+        <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -74,38 +80,38 @@ export const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                 end={item.path === '/dashboard'}
                 onClick={() => setSidebarOpen(false)}
                 className={({ isActive }) => `
-                  flex items-center px-4 py-3 rounded-lg text-sm font-medium transition-colors
+                  flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-all duration-150
                   ${isActive 
-                    ? 'bg-blue-600 text-white' 
-                    : 'text-slate-400 hover:bg-slate-800 hover:text-white'}
+                    ? 'bg-blue-50/80 text-blue-700 shadow-2xs font-semibold' 
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}
                 `}
               >
-                <Icon className="w-5 h-5 mr-3 shrink-0" />
+                <Icon className={`w-5 h-5 mr-3 shrink-0 transition-colors`} />
                 <span className="truncate">{item.label}</span>
               </NavLink>
             );
           })}
         </nav>
 
-        {/* Superadmin User Profile Footer */}
-        <div className="p-4 border-t border-slate-800">
+        {/* User Profile & Logout Footer */}
+        <div className="p-4 border-t border-slate-100 bg-slate-50/50">
           <div className="flex items-center mb-3 px-2">
-            <div className="w-9 h-9 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center mr-3 shrink-0">
+            <div className="w-9 h-9 rounded-full bg-[#0A2342] text-white font-semibold flex items-center justify-center mr-3 shrink-0 text-sm shadow-2xs">
               {user?.firstName?.[0] || 'S'}
             </div>
             <div className="overflow-hidden">
-              <p className="text-sm font-medium text-white truncate">
+              <p className="text-sm font-semibold text-slate-800 truncate">
                 {user?.firstName ? `${user.firstName} ${user.lastName || ''}` : 'Super Admin'}
               </p>
-              <p className="text-xs text-slate-400 truncate">{user?.email || 'System Controller'}</p>
+              <p className="text-xs text-slate-400 truncate">{user?.email || 'admin@gov.ng'}</p>
             </div>
           </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center px-4 py-2 border border-slate-700 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+            className="w-full flex items-center justify-center px-4 py-2.5 border border-slate-200 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white hover:text-red-600 hover:border-red-200 transition-all shadow-2xs"
           >
             <LogOut className="w-4 h-4 mr-2" />
-            Sign Out
+            Logout
           </button>
         </div>
       </aside>
