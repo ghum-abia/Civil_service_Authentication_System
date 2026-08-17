@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import Sidebar  from '../sidebar/Sidebar';
+import { useAuthStore } from '../../store/useAuthStore';
 
 export const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { user } = useAuthStore();
 
   return (
     <div className="min-h-screen bg-slate-50 flex">
@@ -24,7 +26,7 @@ export const DashboardLayout = () => {
           
           <div className="flex items-center space-x-4 ml-auto">
             <span className="text-xs font-semibold uppercase tracking-wider bg-blue-50 text-blue-700 px-3 py-1 rounded-full border border-blue-200">
-              Superadmin Mode
+              {user?.fullname}
             </span>
           </div>
         </header>

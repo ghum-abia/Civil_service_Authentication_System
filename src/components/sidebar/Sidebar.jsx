@@ -28,7 +28,7 @@ export const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
     { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
     { label: 'Civil Servants', path: '/dashboard/servants', icon: Users },
     { label: 'MDAs & Departments', path: '/dashboard/mdas', icon: Building2 },
-    { label: 'Leave Lifecycles', path: '/dashboard/leaves', icon: CalendarDays },
+    { label: 'Leaves', path: '/dashboard/leaves', icon: CalendarDays },
     { label: 'Promotions', path: '/dashboard/promotions', icon: TrendingUp },
     { label: 'Retirements', path: '/dashboard/retirements', icon: UserMinus },
     { label: 'Transfers & Postings', path: '/dashboard/transfers', icon: ArrowLeftRight },
@@ -56,9 +56,9 @@ export const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
             <div className="w-10 h-10 rounded-lg bg-[#0A2342] flex items-center justify-center text-white font-bold shadow-sm">
               CAS
             </div>
-            <div>
-              <span className="font-bold text-slate-900 text-base block tracking-tight">CivicRecords</span>
-              <span className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">Superadmin Hub</span>
+            <div className="flex flex-col">
+              <span className="font-bold text-slate-900 text-base block tracking-tight">Civil Service Records</span>
+              <span className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">Superadmin Portal</span>
             </div>
           </div>
           <button 
@@ -70,7 +70,7 @@ export const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
         </div>
 
         {/* Navigation Links */}
-        <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+        <nav className="flex-1 px-4 py-6 pt-10 space-y-1.5 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
