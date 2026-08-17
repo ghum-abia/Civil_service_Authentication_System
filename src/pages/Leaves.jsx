@@ -3,7 +3,7 @@ import { api } from '../services/api';
 import { toast } from "react-toastify";
 
 const Leaves = () => {
-  // const [isUploading, setIsUploading] = (false); 
+  const [isUploading, setIsUploading] = useState(false); 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     leaveType: "ANNUAL",
@@ -11,8 +11,52 @@ const Leaves = () => {
     endDate: "",
     nin: "",
     reason: "",
-    document: ""
+    document_url: ""
   });
+
+
+  // Helper function to upload document and store response 
+  const uploadProof = async (file) => {
+    const formDataObj = new FormData();
+    formDataObj.append('file', file);
+    
+    const response = await api.post('/leaves/upload-document', formDataObj, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    
+    return response.data;
+  };
+
+  const handleFileChange = async (e) => {
+    //file uploaded by user
+    const file = e.target.files[0];
+
+    //validation block
+    if (!file) return;
+
+    setIsUploading(true);
+    try {
+      // Use the uploadProof helper to properly send the file via FormData
+      const res = await uploadProof(file);
+      console.log('res', res);
+      
+
+      //response gotten from the post request
+      const url = res.document_url || res.data?.document_url || res;
+      
+      setFormData((prev) => ({
+        ...prev,
+        document_url: url
+      }));
+      
+      toast.success("Proof uploaded successfully!");
+    } catch (err) {
+      console.error(err);
+      toast.error("File upload failed. Please try again.");
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -28,7 +72,6 @@ const Leaves = () => {
     }));
   };
 
-  // Handle submit function//
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -41,7 +84,7 @@ const Leaves = () => {
         endDate: formData.endDate ? new Date(formData.endDate).toISOString() : "2002-01-01",
         nin: formData.nin ? Number(formData.nin) : 1234567890,
         reason: formData.reason ? formData.reason : "Annual leave approved by admin",
-        document: formData.document ? formData.document : ""
+        document_url: formData.document_url ? formData.document_url : "nothing sent"
       }; 
 
       const response = await api.post("/leaves/apply", payload);
@@ -50,7 +93,7 @@ const Leaves = () => {
     } catch (error) {
       toast.error("Leave application failed");
       console.log("Leave not approved", error);
-    } finally{
+    } finally {
       setIsSubmitting(false);
     }
   }; 
@@ -108,17 +151,22 @@ const Leaves = () => {
 
         <div className="flex flex-col gap-2">
           <label className="font-semibold">Upload file</label> 
-          <input 
-            name="document" 
-            type="file"
-            onChange={(e) => setFormData(prev => ({ ...prev, document: e.target.files[0]?.name || "" }))} 
-          />  
+          <input name="file" type="file" onChange={handleFileChange} />
+          {
+            isUploading ? (
+              <h2>Testing upload...</h2>
+            ) : formData.document_url ? (
+              <h2>Uploaded</h2> 
+            ) : (
+              <h2>Upload a document</h2>
+            )
+          } 
         </div>
 
         <div className="col-span-3 flex justify-start">
           <button 
             type="submit" 
-            disabled = {isSubmitting} 
+            disabled={isSubmitting} 
             className="bg-navy text-white px-6 py-2 rounded-2xl font-semibold hover:bg-navy-800 disabled:opacity-70 transition"
           >
             {isSubmitting ? "Submitting..." : "Submit"}
