@@ -5,6 +5,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import Login  from './pages/Login';
 import DashboardLayout  from './components/layout/DashboardLayout';
 import ProtectedRoute  from './components/ProtectedRoute/ProtectedRoute';
+import ManageDepartment  from './pages/ManageDepartment';
 
 import  CivilServants from './pages/CivilServants';
 import  MDAs  from './pages/MDAs';
@@ -22,6 +23,7 @@ export function App() {
           <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<Dashboard />} />
             <Route path="servants" element={<CivilServants />} />
+            <Route path="departments" element={<ManageDepartment />} />
             <Route path="mdas" element={<MDAs />} />
             <Route path="leaves" element={<Leaves />} />
           </Route>

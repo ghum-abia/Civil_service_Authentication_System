@@ -27,7 +27,8 @@ export const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
   const navItems = [
     { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
     { label: 'Civil Servants', path: '/dashboard/servants', icon: Users },
-    { label: 'MDAs & Departments', path: '/dashboard/mdas', icon: Building2 },
+    { label: 'Departments', path: '/dashboard/departments', icon: Building2 },
+    { label: 'MDAs', path: '/dashboard/mdas', icon: Building2 },
     { label: 'Leaves', path: '/dashboard/leaves', icon: CalendarDays },
     { label: 'Promotions', path: '/dashboard/promotions', icon: TrendingUp },
     { label: 'Retirements', path: '/dashboard/retirements', icon: UserMinus },

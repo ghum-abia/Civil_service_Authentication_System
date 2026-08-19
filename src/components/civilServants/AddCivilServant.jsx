@@ -91,7 +91,7 @@ const AddCivilServantModal = ({ isOpen, onClose, onSuccess }) => {
       [name]: sanitizedValue
     }));
   };
-
+ 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -191,13 +191,14 @@ const AddCivilServantModal = ({ isOpen, onClose, onSuccess }) => {
                   <option value="" disabled>Select gender</option>
                   {GENDERS.map(g => <option key={g} value={g}>{g}</option>)}
                 </select>
-              </div>
+              </div>d
 
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Date of Birth *</label>
                 <input 
                   type="date" 
                   name="dateOfBirth" 
+                  
                   value={formData.dateOfBirth} 
                   onChange={handleChange} 
                   required
